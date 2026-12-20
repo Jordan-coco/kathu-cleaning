@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .mark b{font:800 20px var(--h);letter-spacing:-.03em}
 .top nav{display:flex;align-items:center;gap:22px}
 .top nav a.l{text-decoration:none;color:var(--mute);font-weight:500}
-.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px}
 @media(max-width:700px){.top nav a.l{display:none}}
 
 /* hero: big sparkling room, shimmer sweep, twinkling glints, staggered headline */
@@ -152,38 +152,63 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .book .wrap{display:flex;flex-wrap:wrap;gap:36px 48px;align-items:center;justify-content:space-between}
 .book h2{font-weight:800;font-size:clamp(40px,6vw,80px);line-height:.95;letter-spacing:-.04em;max-width:10ch}
 .book .lede{margin-top:18px;color:#c9c6bc;max-width:26em}
-.form{flex:1 1 380px;max-width:500px;background:#1f1f1d;border-radius:24px;padding:clamp(18px,3vw,28px);display:grid;gap:16px}
-.form fieldset{border:0;margin:0;padding:0}
-.form legend,.form label.t{font-weight:600;margin-bottom:8px;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative}
-.chips input{position:absolute;opacity:0;inset:0}
-.chips span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;min-width:64px;padding:6px 14px;border-radius:12px;background:#2c2c29;color:var(--paper);font-weight:600;cursor:pointer;line-height:1.15}
-.chips small{font-weight:400;font-size:12px;color:#b5b2a8}
-.chips input:checked+span{background:var(--glove);color:var(--ink)}.chips input:checked+span small{color:var(--ink)}
-.chips input:focus-visible+span{outline:3px solid var(--glove);outline-offset:2px}
-.form input[type=text],.form textarea{width:100%;min-height:50px;border-radius:12px;border:0;padding:12px 14px;font:16px 'Instrument Sans',sans-serif;background:#fff;color:var(--ink)}
-.form details summary{cursor:pointer;color:#c9c6bc}
-.form details textarea{margin-top:10px}
-.err{color:#ffb4a8;font-weight:600;min-height:1.2em;font-size:15px}
-.form .btn{width:100%;font-size:18px;min-height:58px}
-.form .alt{font-size:14px;color:#c9c6bc}
+.jcard{flex:1 1 360px;max-width:460px;background:#1f1f1d;border-radius:24px;padding:26px;display:grid;grid-template-columns:88px 1fr;gap:14px 18px;align-items:center}
+.jcard img{width:88px;height:88px;border-radius:50%;border:3px solid var(--glove)}
+.jcard b{display:block;font:800 24px var(--h)}.jcard span{color:#c9c6bc;font-size:15px}
+.jcard p{grid-column:1/-1;font-size:18px;line-height:1.45}
+.jcard .btn{grid-column:1/-1;width:100%;min-height:58px;font-size:18px}
+
+/* Jess: booking assistant chat */
+.jl{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 16px var(--h);cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.28);transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.jl.on{transform:none}
+.jl img{width:46px;height:46px;border-radius:50%;border:2px solid var(--glove)}
+.jl .dot{position:absolute;left:42px;bottom:8px;width:12px;height:12px;border-radius:50%;background:#2fd36b;border:2px solid var(--ink)}
+.jl.hide{transform:translateY(140%)}
+.jt{position:fixed;right:18px;bottom:88px;z-index:60;max-width:280px;background:#fff;color:var(--ink);border-radius:18px 18px 4px 18px;padding:14px 38px 14px 16px;font-size:15px;line-height:1.4;box-shadow:0 14px 40px rgba(0,0,0,.18);opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;transition:opacity .35s,transform .35s;pointer-events:none}
+.jt.on{opacity:1;transform:none;pointer-events:auto}
+.jt b{display:block;margin-bottom:2px}
+.jt button{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mute)}
+.jt a{color:inherit;cursor:pointer;text-decoration:underline;font-weight:600}
+.jp{position:fixed;right:18px;bottom:18px;z-index:70;width:min(390px,calc(100vw - 24px));height:min(640px,calc(100svh - 36px));display:flex;flex-direction:column;background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.3);opacity:0;transform:translateY(24px) scale(.97);transform-origin:bottom right;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;visibility:hidden}
+.jp.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+@media(max-width:560px){.jp{right:0;bottom:0;width:100vw;height:92svh;border-radius:22px 22px 0 0}.jl{right:12px;bottom:12px}.jt{right:12px;bottom:80px}}
+.jh{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--ink);color:#fff}
+.jh img{width:44px;height:44px;border-radius:50%;border:2px solid var(--glove)}
+.jh div{flex:1;line-height:1.2}.jh b{font:800 18px var(--h)}.jh span{display:block;font-size:13px;color:#c9c6bc}
+.jh button{width:40px;height:40px;border:0;border-radius:50%;background:#2c2c29;color:#fff;font-size:20px;cursor:pointer}
+.jm{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.jb{max-width:86%;padding:11px 14px;border-radius:18px;font-size:16px;line-height:1.4;animation:jin .3s cubic-bezier(.2,.8,.2,1)}
+.jb.j{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.jb.u{align-self:flex-end;background:var(--glove);font-weight:600;border-bottom-right-radius:6px}
+@keyframes jin{from{opacity:0;transform:translateY(8px)}}
+.jty{align-self:flex-start;display:flex;gap:4px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px}
+.jty i{width:7px;height:7px;border-radius:50%;background:#b5b2a8;animation:jdot 1s infinite}
+.jty i:nth-child(2){animation-delay:.15s}.jty i:nth-child(3){animation-delay:.3s}
+@keyframes jdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.jo{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 4px;animation:jin .3s}
+.jo button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:600 15px 'Instrument Sans',sans-serif;cursor:pointer;line-height:1.15;text-align:center}
+.jo button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.jo button:hover{background:var(--glove)}
+.jo button.go{background:var(--ink);color:#fff}
+.jf{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.jf input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:999px;padding:0 16px;font:16px 'Instrument Sans',sans-serif;background:var(--paper)}
+.jf button{min-width:46px;min-height:46px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;cursor:pointer}
+.jf[hidden]{display:none}
+.jsum{align-self:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;animation:jin .3s}
+.jsum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.jsum div:last-child{border:0}.jsum span{color:var(--mute)}.jsum b{text-align:right}
+.jnote{align-self:center;font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
 
 /* footer + sticky */
-.foot{padding:36px 0 110px;border-top:1px solid var(--line)}
+.foot{padding:36px 0 100px;border-top:1px solid var(--line)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:15px}
 .th{font-family:'Noto Sans Thai',sans-serif}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;transform:translateY(110%);transition:transform .25s;align-items:center;gap:12px;justify-content:space-between;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.07)}
-.sticky b{font:800 20px var(--h)}.sticky small{display:block;color:var(--mute);font-size:13px}
-.sticky .btn{min-height:48px;padding:0 18px;font-size:16px}
-@media(max-width:760px){.sticky{display:flex}.sticky.on{transform:none}}
-@media(min-width:761px){.foot{padding-bottom:36px}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
 <symbol id="star" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></symbol>
 </svg>
 
@@ -195,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   <nav>
     <a class="l" href="#balcony">Balcony</a>
     <a class="l" href="#price">Price</a>
-    <a class="btn wa" href="#book"><svg width="18" height="18"><use href="#wa"/></svg>Book</a>
+    <a class="btn dark" href="#book">Book a clean</a>
   </nav>
 </div></header>
 
@@ -290,40 +315,39 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     <blockquote class="rv">“Hands down, the best cleaning service in Kathu.”</blockquote>
     <figcaption>★★★★★ Jordan · lives at D Condo Creek</figcaption>
   </figure>
-  <p class="send mute">Had a clean? <a href="https://wa.me/66910245102?text=Here%27s%20my%20review%20of%20Kathu%20Cleaning%3A%20">Send us a review on WhatsApp</a>.</p>
+  <p class="send mute">Had a clean? Text us your review on <b style="white-space:nowrap">+66 91 024 5102</b>.</p>
 </section>
 
 <section class="book" id="book"><div class="wrap">
   <div>
-    <h2 class="rv">Book your reset in one message.</h2>
-    <p class="lede">Pick a day and a time, add your condo and unit. WhatsApp opens with it all filled in. Press send and we'll confirm the time.</p>
+    <h2 class="rv">Book your clean in under a minute.</h2>
+    <p class="lede">Jess asks a few quick questions: your condo, the size of your place, and the day and time that suit you. We check with the cleaner and confirm your booking.</p>
   </div>
-  <form class="form" id="f" novalidate>
-    <fieldset><legend>Day</legend><div class="chips" id="days"></div></fieldset>
-    <fieldset><legend>Time of day</legend><div class="chips">
-      <label><input type="radio" name="t" value="Morning"><span>Morning</span></label>
-      <label><input type="radio" name="t" value="Midday"><span>Midday</span></label>
-      <label><input type="radio" name="t" value="Afternoon"><span>Afternoon</span></label>
-    </div></fieldset>
-    <div><label class="t" for="u">Condo and unit</label><input type="text" id="u" placeholder="e.g. D Condo Creek, B 412" autocomplete="off"></div>
-    <details><summary>Add a note (optional)</summary><textarea id="n" rows="3" placeholder="2-bed, key code, pets, extra jobs…"></textarea></details>
-    <p class="err" id="er" role="alert"></p>
-    <button class="btn wa" type="submit"><svg width="22" height="22"><use href="#wa"/></svg>Send on WhatsApp</button>
-    <p class="alt">Or just message <b style="white-space:nowrap">+66 91 024 5102</b> on WhatsApp.</p>
-  </form>
+  <div class="jcard rv">
+    <img src="data:image/jpeg;base64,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" alt="Jess, the Kathu Cleaning booking assistant" width="88" height="88">
+    <div><b>Jess</b><span>Booking assistant</span></div>
+    <p>“Hey! Tell me where and when, and I'll get your apartment booked in.”</p>
+    <button class="btn glow" type="button" data-jess>Book with Jess</button>
+  </div>
 </div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
   <b style="font:800 18px var(--h)">Kathu Cleaning</b>
-  <div>WhatsApp <b style="white-space:nowrap">+66 91 024 5102</b> · 1-bed clean ฿1,000</div>
+  <div>Questions? Call or text <b style="white-space:nowrap">+66 91 024 5102</b> · 1-bed clean ฿1,000</div>
   <div class="th mute">ทำความสะอาดคอนโด กะทู้ ภูเก็ต</div>
 </div></footer>
-<div class="sticky" id="sticky"><div><b>From ฿1,000</b><small>1-bed clean</small></div><a class="btn wa" href="#book"><svg width="20" height="20"><use href="#wa"/></svg>Book on WhatsApp</a></div>
+<button class="jl" id="jl" type="button" data-jess aria-label="Book a clean with Jess"><img src="data:image/jpeg;base64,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" alt=""><span class="dot" aria-hidden="true"></span>Book a clean</button>
+<div class="jt" id="jt" role="status"><button type="button" id="jtx" aria-label="Hide message">×</button><b>Hi, I'm Jess 👋</b>Want your apartment in Kathu cleaned? <a data-jess>I can book you in</a>.</div>
+<div class="jp" id="jp" role="dialog" aria-modal="true" aria-label="Book a clean with Jess">
+  <div class="jh"><img src="data:image/jpeg;base64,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" alt=""><div><b>Jess</b><span>Booking assistant · Kathu Cleaning</span></div><button type="button" id="jx" aria-label="Close">×</button></div>
+  <div class="jm" id="jm" aria-live="polite"></div>
+  <form class="jf" id="jf" hidden><input id="ji" autocomplete="off" aria-label="Your answer"><button type="submit" aria-label="Send">➤</button></form>
+</div>
 
 <script>
 {
-const PHONE='66910245102',$=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
 /* before/after sliders: drag on the photo or use the range */
 document.querySelectorAll('[data-ba]').forEach(ba=>{
   const rng=ba.parentElement.querySelector('input[type=range]');
@@ -350,25 +374,65 @@ new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting||rm)return
   const step=t=>{if(stop)return;const dt=t-t0;let i=k.findIndex(p=>p[0]>dt);if(i<0){i=k.length-1}const [ta,va]=k[Math.max(0,i-1)],[tb,vb]=k[i];const f=tb>ta?Math.min(1,(dt-ta)/(tb-ta)):1,ez=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2,v=va+(vb-va)*ez;bba.style.setProperty('--p',v+'%');rng.value=v;if(dt<3000)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),400)})},{threshold:.5}).observe(bba);
 /* price count-up */
 const cnt=$('cnt');new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting||rm)return;o.disconnect();const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100),v=Math.round(1000*(1-Math.pow(1-p,3)));cnt.textContent=v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.4}).observe($('price'));
-/* booking */
-const today=new Date(),days=[];for(let i=1;i<=7;i++){const d=new Date(today);d.setDate(today.getDate()+i);days.push(d)}
-$('days').innerHTML=days.map((d,i)=>{const v=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
-  return `<label><input type="radio" name="d" value="${v}"${i===0?' checked':''}><span>${i===0?'Tomorrow':d.toLocaleDateString('en-GB',{weekday:'short'})}<small>${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'short'})}</small></span></label>`}).join('');
-const val=n=>{const c=document.querySelector(`input[name="${n}"]:checked`);return c?c.value:''};
-$('f').addEventListener('submit',e=>{e.preventDefault();
-  const d=val('d'),t=val('t'),u=$('u').value.trim(),n=$('n').value.trim();
-  const miss=[!d&&'a day',!t&&'a time of day',!u&&'your condo and unit'].filter(Boolean);
-  if(miss.length){$('er').textContent='Please choose '+miss.join(' and ')+'.';return}
-  $('er').textContent='';
-  const msg=`Hi! I'd like to book a clean.\n\nDay: ${d}\nTime: ${t}\nCondo/unit: ${u}${n?'\nNote: '+n:''}`;
-  const url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
-  const w=window.open(url,'_blank','noopener');if(!w)location.href=url;
-});
-/* sticky bar: show on phones once the hero CTA is scrolled past, hide over the booking form */
-const sb=$('sticky'),cta=document.querySelector('.ctarow'),bk=$('book');
-const upd=()=>sb.classList.toggle('on',sb.dataset.c==='1'&&sb.dataset.b!=='1');
-new IntersectionObserver(es=>{for(const e of es)sb.dataset.c=(e.isIntersecting||e.boundingClientRect.top>0)?'0':'1';upd()}).observe(cta);
-new IntersectionObserver(es=>{for(const e of es)sb.dataset.b=e.isIntersecting?'1':'0';upd()}).observe(bk);
+/* Jess: a simple step-by-step booking chat. Requests are emailed to the owner via FormSubmit. */
+const ENDPOINT='https://formsubmit.co/ajax/jordan@visualzuu.co.uk';
+const jp=$('jp'),jm=$('jm'),jf=$('jf'),ji=$('ji'),jl=$('jl'),jt=$('jt');
+const A={};let started=false,busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,rm?0:ms));
+const scroll=()=>{jm.scrollTop=jm.scrollHeight};
+const add=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;jm.appendChild(d);scroll();return d};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function say(...lines){for(const l of lines){const t=add('jty','<i></i><i></i><i></i>');await wait(500+Math.min(900,l.length*12));t.remove();add('jb j',l)}}
+const me=x=>add('jb u',esc(x));
+function choose(opts){return new Promise(res=>{const o=add('jo','');opts.forEach(op=>{const [v,sub,cls]=Array.isArray(op)?op:[op];const b=document.createElement('button');b.type='button';if(cls)b.className=cls;b.innerHTML=esc(v)+(sub?'<small>'+esc(sub)+'</small>':'');b.onclick=()=>{o.remove();if(!cls)me(v);res(v)};o.appendChild(b)});scroll()})}
+function ask(ph,type='text',min=1){return new Promise(res=>{jf.hidden=false;ji.value='';ji.type=type;ji.placeholder=ph;ji.inputMode=type==='tel'?'tel':'text';setTimeout(()=>ji.focus(),50);jf.onsubmit=e=>{e.preventDefault();const v=ji.value.trim();if(v.length<min){ji.focus();return}jf.hidden=true;me(v);res(v)}})}
+function days(){const out=[],f=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()+i);const p=f.formatToParts(d),wd=p.find(x=>x.type==='weekday').value,dm=p.filter(x=>x.type==='day'||x.type==='month').map(x=>x.value).join(' ');out.push([i===1?'Tomorrow':wd,dm])}return out}
+async function flow(){
+  jm.innerHTML='';for(const k in A)delete A[k];
+  await say('Hey there! I\'m Jess 👋','Looking to get your apartment in Kathu cleaned? I can get you booked in under a minute.');
+  await choose(['Yes, let\'s book']);
+  await say('Lovely. Which condo are you in?');
+  A.condo=await choose(['D Condo','D Condo Creek','D Condo Reef','The Origin','Somewhere else nearby']);
+  if(A.condo==='Somewhere else nearby'){await say('No problem. Where is it?');A.condo='Other: '+await ask('Condo name or area')}
+  await say('How big is your place?');
+  A.size=await choose(['1-bed','2-bed','3-bed or bigger']);
+  await say('And is it a regular clean, or do you need a deep clean?');
+  A.type=await choose([['Regular clean','top to bottom, put back in order'],['Deep clean','extra time, inside cupboards and more']]);
+  if(A.size==='1-bed'&&A.type==='Regular clean')await say('Perfect, a 1-bed clean is ฿1,000.');
+  else await say('Got it. We\'ll send you a fixed price for your place before anything is booked, so no surprises.');
+  await say('Which day works for you?');
+  const ds=days();const d=await choose(ds);A.day=d==='Tomorrow'?'Tomorrow ('+ds[0][1]+')':d+' '+(ds.find(x=>x[0]===d)||['',''])[1];
+  await say('What time of day?');
+  A.time=await choose([['Morning','9am to 12pm'],['Midday','12pm to 3pm'],['Afternoon','3pm to 6pm']]);
+  await say('What\'s your building and unit number?');
+  A.unit=await ask('e.g. Building B, 412');
+  await say('And your name?');
+  A.name=await ask('Your name');
+  await say('Last one. What number should we confirm your booking on?');
+  A.phone=await ask('+66 …','tel',6);
+  await say('Here\'s what I\'ve got:');
+  add('jsum',[['Condo',A.condo],['Size',A.size],['Clean',A.type],['Day',A.day],['Time',A.time],['Unit',A.unit],['Name',A.name],['Phone',A.phone]].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join(''));
+  for(;;){
+    const c=await choose([['Send booking request',null,'go'],['Start over',null,'']]);
+    if(c==='Start over'){return flow()}
+    me('Send booking request');
+    const t=add('jty','<i></i><i></i><i></i>');
+    let ok=false;
+    try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New cleaning request: '+A.condo+', '+A.day+' '+A.time,_template:'table',_captcha:'false',Condo:A.condo,Size:A.size,Clean:A.type,Day:A.day,Time:A.time,Unit:A.unit,Name:A.name,Phone:A.phone,Page:location.href})});ok=r.ok}catch(e){}
+    t.remove();
+    if(ok){await say('Done! 🎉 Your request is in.','I\'m checking with our cleaner now. We\'ll confirm your time on '+esc(A.phone)+' as soon as we can.');add('jnote','Jess is an automated booking assistant. A real person confirms every booking.');return}
+    await say('Hmm, that didn\'t go through. Can you try again? Or call or text us on +66 91 024 5102.');
+  }
+}
+function openJ(){jp.classList.add('on');jl.classList.add('hide');jt.classList.remove('on');document.documentElement.style.overflow=innerWidth<=560?'hidden':'';if(!started){started=true;flow()}setTimeout(()=>(jf.hidden?$('jx'):ji).focus(),350)}
+function closeJ(){jp.classList.remove('on');jl.classList.remove('hide');document.documentElement.style.overflow=''}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jess],a[href="#book"]');if(!a)return;if(a.matches('a[href="#book"]')&&!a.closest('.top,.hero'))return;e.preventDefault();openJ()});
+$('jx').onclick=closeJ;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&jp.classList.contains('on'))closeJ()});
+$('jtx').onclick=()=>{jt.classList.remove('on');(()=>{try{sessionStorage.setItem('jt','1')}catch(e){}})()};
+setTimeout(()=>jl.classList.add('on'),1800);
+const showT=()=>{if(!started&&!jp.classList.contains('on')&&!(()=>{try{return sessionStorage.getItem('jt')}catch(e){}})())jt.classList.add('on')};
+addEventListener('scroll',function f(){if(scrollY>innerHeight*.6){removeEventListener('scroll',f);setTimeout(showT,900)}},{passive:true});
+setTimeout(showT,15000);
 }
 </script>
 </body>
